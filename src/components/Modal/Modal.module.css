@@ -1,0 +1,274 @@
+/* Modal — Likhesh | 24BCE0463 */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 37, 84, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: var(--z-modal-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  animation: fadeIn 0.25s ease both;
+}
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: scaleIn 0.3s ease both;
+  position: relative;
+  z-index: var(--z-modal);
+}
+
+.modalHeader {
+  position: relative;
+  padding: var(--space-xl) var(--space-xl) var(--space-md);
+}
+
+.modalHeaderBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(135deg, var(--color-navy), var(--color-navy-light));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.closeBtn {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(4px);
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.modalCodeBadge {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-sm);
+  margin-top: var(--space-xl);
+}
+
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+  color: var(--color-text-primary);
+  margin-top: var(--space-sm);
+}
+
+.modalBody {
+  padding: 0 var(--space-xl) var(--space-xl);
+}
+
+.modalMeta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.metaCard {
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.metaCardIcon {
+  font-size: 1.3rem;
+}
+
+.metaCardContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.metaCardLabel {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.metaCardValue {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.descSection {
+  margin-bottom: var(--space-lg);
+}
+
+.descLabel {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.descText {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* Seat section in modal */
+.seatSection {
+  margin-bottom: var(--space-lg);
+}
+
+.seatInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.seatText {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.seatNumbers {
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+}
+
+.seatTrack {
+  height: 10px;
+  background: var(--color-seat-available);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.seatFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+/* Tags in modal */
+.modalTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--space-lg);
+}
+
+.modalTag {
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  border-radius: var(--radius-full);
+}
+
+/* Modal action button */
+.modalAction {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.modalEnrollBtn {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.modalEnrollBtn:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(41, 121, 255, 0.35);
+}
+
+.modalDropBtn {
+  background: var(--color-danger);
+}
+
+.modalDropBtn:hover {
+  background: var(--color-danger-hover);
+  box-shadow: 0 4px 16px rgba(255, 23, 68, 0.35);
+}
+
+.modalFullBtn {
+  background: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.modalFullBtn:hover {
+  background: var(--color-text-muted);
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .modal {
+    max-width: 100%;
+    margin: var(--space-md);
+    max-height: 85vh;
+  }
+
+  .modalMeta {
+    grid-template-columns: 1fr;
+  }
+
+  .modalTitle {
+    font-size: 1.2rem;
+  }
+
+  .modalBody {
+    padding: 0 var(--space-md) var(--space-md);
+  }
+
+  .modalHeader {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+}

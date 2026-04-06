@@ -1,0 +1,226 @@
+/* CourseCard — Likhesh | 24BCE0463 */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-lg);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  animation: fadeInUp 0.5s ease both;
+  border: 2px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-navy-light));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(41, 121, 255, 0.15);
+}
+
+.card:hover::before {
+  transform: scaleX(1);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.courseCode {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: var(--color-accent-light);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.categoryBadge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.categoryCore {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.categoryElective {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.courseTitle {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+  margin-top: var(--space-xs);
+}
+
+.instructor {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-xs);
+}
+
+.tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 8px;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  border-radius: var(--radius-full);
+}
+
+/* Seat bar */
+.seatBar {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+}
+
+.seatBarLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+
+.seatBarLabelText {
+  color: var(--color-text-muted);
+}
+
+.seatBarLabelCount {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.seatBarTrack {
+  height: 6px;
+  background: var(--color-seat-available);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.seatBarFill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+/* Card footer actions */
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(15, 37, 84, 0.06);
+}
+
+.viewBtn {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  background: none;
+  padding: 0;
+  transition: color var(--transition-fast);
+}
+
+.viewBtn:hover {
+  color: var(--color-accent-hover);
+}
+
+.enrollBtn {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  color: var(--color-text-white);
+  background: var(--color-accent);
+  transition: all var(--transition-fast);
+}
+
+.enrollBtn:hover {
+  background: var(--color-accent-hover);
+  transform: scale(1.04);
+}
+
+.enrolledBtn {
+  background: var(--color-success);
+}
+
+.enrolledBtn:hover {
+  background: var(--color-danger);
+}
+
+.fullBtn {
+  background: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.fullBtn:hover {
+  background: var(--color-text-muted);
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-md);
+  }
+
+  .courseTitle {
+    font-size: 0.95rem;
+  }
+}
