@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import PropTypes from 'prop-types';
 import { AuthContext } from '../../context/AuthContext';
 import styles from './Login.module.css';
 
